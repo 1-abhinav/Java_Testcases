@@ -46,3 +46,9 @@ out/
 _site/
 *.css
 !petclinic.css
+
+### Code Coverage Reports ###
+**/jacoco.exec
+**/jacoco/
+**/reports/jacoco/
+**/target/site/jacoco/

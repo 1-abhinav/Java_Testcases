@@ -7,6 +7,7 @@ plugins {
   id 'org.cyclonedx.bom' version '3.0.2'
   id 'io.spring.javaformat' version '0.0.47'
   id "io.spring.nohttp" version "0.0.11"
+  id 'jacoco'
 }
 
 gradle.startParameter.excludedTaskNames += [ "checkFormatAot", "checkFormatAotTest" ]
@@ -60,6 +61,65 @@ dependencies {
 
 tasks.named('test') {
   useJUnitPlatform()
+  finalizedBy jacocoTestReport
+}
+
+jacoco {
+  toolVersion = "0.8.14"
+}
+
+jacocoTestReport {
+  dependsOn test
+  reports {
+    xml.required = true
+    csv.required = true
+    html.required = true
+  }
+  afterEvaluate {
+    classDirectories.setFrom(files(classDirectories.files.collect {
+      fileTree(dir: it, exclude: [
+        '**/package-info.class',
+        '**/*Application.class',
+        '**/*RuntimeHints.class',
+        '**/PetClinicApplication.class',
+        '**/PetClinicRuntimeHints.class'
+      ])
+    }))
+  }
+}
+
+jacocoTestCoverageVerification {
+  dependsOn jacocoTestReport
+  violationRules {
+    rule {
+      limit {
+        minimum = 0.50
+      }
+    }
+    rule {
+      element = 'CLASS'
+      limit {
+        counter = 'LINE'
+        value = 'COVEREDRATIO'
+        minimum = 0.50
+      }
+    }
+  }
+  afterEvaluate {
+    classDirectories.setFrom(files(classDirectories.files.collect {
+      fileTree(dir: it, exclude: [
+        '**/package-info.class',
+        '**/*Application.class',
+        '**/*RuntimeHints.class',
+        '**/PetClinicApplication.class',
+        '**/PetClinicRuntimeHints.class'
+      ])
+    }))
+  }
+}
+
+check {
+  dependsOn jacocoTestCoverageVerification
 }
 
 checkstyle {

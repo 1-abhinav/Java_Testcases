@@ -91,6 +91,57 @@ docker compose up postgres
 
 At development time we recommend you use the test applications set up as `main()` methods in `PetClinicIntegrationTests` (using the default H2 database and also adding Spring Boot Devtools), `MySqlTestApplication` and `PostgresIntegrationTests`. These are set up so that you can run the apps in your IDE to get fast feedback and also run the same classes as integration tests against the respective database. The MySql integration tests use Testcontainers to start the database in a Docker container, and the Postgres tests use Docker Compose to do the same thing.
 
+## Code Coverage
+
+This project uses [JaCoCo](https://www.jacoco.org/jacoco/) for code coverage analysis. Coverage reports are generated automatically when running tests.
+
+### Using Maven
+
+To generate coverage reports with Maven:
+
+```bash
+./mvnw clean test
+```
+
+The coverage reports will be available at:
+- HTML report: `target/site/jacoco/index.html`
+- XML report: `target/site/jacoco/jacoco.xml`
+- CSV report: `target/site/jacoco/jacoco.csv`
+
+To verify coverage thresholds (build will fail if coverage is below 50%):
+
+```bash
+./mvnw clean verify
+```
+
+### Using Gradle
+
+To generate coverage reports with Gradle:
+
+```bash
+./gradlew clean test jacocoTestReport
+```
+
+The coverage reports will be available at:
+- HTML report: `build/reports/jacoco/test/html/index.html`
+- XML report: `build/reports/jacoco/test/jacocoTestReport.xml`
+- CSV report: `build/reports/jacoco/test/jacocoTestReport.csv`
+
+To verify coverage thresholds (build will fail if coverage is below 50%):
+
+```bash
+./gradlew clean check
+```
+
+### Coverage Configuration
+
+The coverage configuration excludes:
+- `package-info.java` files
+- Application main classes (`PetClinicApplication`, `PetClinicRuntimeHints`)
+- Runtime hints classes
+
+Coverage thresholds are set to a minimum of 50% for both package and class-level line coverage. You can adjust these thresholds in `pom.xml` (Maven) or `build.gradle` (Gradle) if needed.
+
 ## Compiling the CSS
 
 There is a `petclinic.css` in `src/main/resources/static/resources/css`. It was generated from the `petclinic.scss` source, combined with the [Bootstrap](https://getbootstrap.com/) library. If you make changes to the `scss`, or upgrade Bootstrap, you will need to re-compile the CSS resources using the Maven profile "css", i.e. `./mvnw package -P css`. There is no build profile for Gradle to compile the CSS.

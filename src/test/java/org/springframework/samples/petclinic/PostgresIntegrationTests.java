@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import java.nio.file.InvalidPathException;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -65,7 +66,12 @@ public class PostgresIntegrationTests {
 
 	@BeforeAll
 	static void available() {
-		assumeTrue(DockerClientFactory.instance().isDockerAvailable(), "Docker not available");
+		try {
+			assumeTrue(DockerClientFactory.instance().isDockerAvailable(), "Docker not available");
+		}
+		catch (InvalidPathException e) {
+			assumeTrue(false, "Docker availability check failed due to path issue: " + e.getMessage());
+		}
 	}
 
 	public static void main(String[] args) {
