@@ -6645,6 +6645,266 @@
     },
     {
       "type" : "library",
+      "bom-ref" : "pkg:maven/org.springframework/spring-context@7.0.2?type=jar",
+      "publisher" : "Spring IO",
+      "group" : "org.springframework",
+      "name" : "spring-context",
+      "version" : "7.0.2",
+      "description" : "Spring Context",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "eb7657a182946507706eb317b9321054"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "531fbbabf0d9ff80bc506121acfd29dcb1531bf9"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "cff8ff2039db2c4e13a0abf03aece6fdb2e5384ac0613446d55f4227b27d06fc"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "28ee9bac9aecc400b8c15cf7383e5f805557a1a1fac5ab4b368c48a5216620671451e19c87b471f1d0a69456ea467a4585d21b4e5ab794c9d929703109998e53"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "c1b52f2954d92d10dc2c1654a54b4576c1fd39b0954a06eae3c222bd4064e6564c16e1c86b43da0399b3ad62cc8c5fbc"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "01fdbcd7b19ae4f6599b03e2eda0de69b8d2979a23059265ea3b64576a3f59b0afb2db48db4b06ff7234d091f1e2d2b3"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "23a121eb14f7c9ffc002f9a599059dfda6081786a4754491f3c60835948ac9b0"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "5d81964455489ae2e036c67fdd5a7096a12409a0f5fdaae75606f21002cd25c61f617f298973b5a0555d856a924b82e14e4c54b79a16e565e53a4930ae4247ca"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.springframework/spring-context@7.0.2?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/spring-projects/spring-framework"
+        },
+        {
+          "type" : "issue-tracker",
+          "url" : "https://github.com/spring-projects/spring-framework/issues"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/spring-projects/spring-framework"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.0.1?type=jar",
+      "publisher" : "VMware, Inc.",
+      "group" : "org.springframework.boot",
+      "name" : "spring-boot-autoconfigure",
+      "version" : "4.0.1",
+      "description" : "Spring Boot AutoConfigure",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "d58228904fbdd6fc68657c4cd5d40b17"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "808c34d74bbad5802bac8ce687424da4da93bb08"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "5598ce8521086b5b662770b7411fc90233f393257d2e4f388d189e0ed8891272"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "095b7f4ec43a4f4b39d478bf20dc24034f2d743df1d55ef8833f92a5292dfc41ba0c4eaf6415f0df74bd618fd3adb47884e6bfdf41fd0e65dee3fa65009358ac"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "6cb46abde4eacfdce5c0fcb60bc6ff8b38b8ea47154db75fded560df6a43a2e94781ec80227ee533148766a1877c13ac"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "b888020cccb6b1e66ea367f4df416f1e671a1b91a9373500c4226afe9ce8bde5ac6cc25c321d24ebe3aaa4bad492f33a"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "d94637513d0c223caec3b26471b2dfade18f86773cc93d6e66ad99d099a73f13"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "87d740506afedde085bb7452ceaa156b16182aa3f8547965b2c31820726e0ff358b3ac1fd2e41f8f1e30f8e3f7b2788d13cde219b72f6d81d2224930da01ba9f"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.0.1?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://spring.io/projects/spring-boot"
+        },
+        {
+          "type" : "issue-tracker",
+          "url" : "https://github.com/spring-projects/spring-boot/issues"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/spring-projects/spring-boot"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.slf4j/slf4j-api@2.0.17?type=jar",
+      "publisher" : "QOS.ch",
+      "group" : "org.slf4j",
+      "name" : "slf4j-api",
+      "version" : "2.0.17",
+      "description" : "The slf4j API",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "b6480d114a23683498ac3f746f959d2f"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "d9e58ac9c7779ba3bf8142aff6c830617a7fe60f"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "9a3e79db6666a6096a3021bb2e1d918f30f589d8de51d6b600f8ebd92515a510ae2d8f87919cc2dfa8365d64f10194cac8dfa0fb950160eef0e9da06f6caaeb9"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "6ea24f814a9b6ece428cfd0535e2f3b8927005745ef61006b50fdb5a90126ee5ea05650155382b3b755c5bce38ef3944"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "9b1015052f0ec43f9be09764e131834157599611cb52f6fe591c4ac6a8ab4817518f2a4b8871e5e738c8678e93af5557"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "00559b4f4066b4917ba4fe2a6f23111eaeada321112d030910d218ced9084b5e"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "9579c2f7e7516e177c2d493ccc9eb8150978cf19f6f09b28d116f6935239fd56dc6af2b62b3336f79b0b462445550cd1fb5377a07001a6f44aaab6a32fa2fa47"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "MIT",
+            "url" : "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.slf4j/slf4j-api@2.0.17?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "http://www.slf4j.org"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/qos-ch/slf4j/slf4j-parent/slf4j-api"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/net.bytebuddy/byte-buddy@1.17.8?type=jar",
+      "group" : "net.bytebuddy",
+      "name" : "byte-buddy",
+      "version" : "1.17.8",
+      "description" : "Byte Buddy is a Java library for creating Java classes at run time. This artifact is a build of Byte Buddy with all ASM dependencies repackaged into its own name space.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "ac7292226046cb7206b349e21affecfe"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "af5735f63d00ca47a9375fae5c7471a36331c6ed"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "2b5ddc8c1f4234bdb7cb45338a8e10a13e0e3ca473e91d5d821d681127ea8ba1"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "dd7f3f6aaf3dbf9df763e558706c82ad05add934d57e4872603da20fe8ba29647411b2456ec33c5cf07cf9d11e53f41aedbcb0ea4ca140c42ca632891cd826bf"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "f9f2fd06b5212e410d6ee3ceae21e72c5c2a420554c15c4717bc2bc69f448478c1d77652bb3d6fd8886f1322c697f11a"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "cc840064463bbfcd644413be5f6331782bf219df0f22268daa8c684825a1199f6d2397557fe5fdaec8693d2df769e58a"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "7cb80c352ed2f8adfdedf3c2479aaf44870dac2881fa55aa98cbf3e96d9017a3"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "6d8451a646e76cc368c4e4481ae063b5de76c9e90550378616dea9ecd42eb8956678bf0e9c6443b87a411fa8789c04c2364c5482e953072231d172107f041efa"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/net.bytebuddy/byte-buddy@1.17.8?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://bytebuddy.net/byte-buddy"
+        },
+        {
+          "type" : "issue-tracker",
+          "url" : "https://github.com/raphw/byte-buddy/issues"
+        }
+      ]
+    },
+    {
+      "type" : "library",
       "bom-ref" : "pkg:maven/org.springframework/spring-core@7.0.2?type=jar",
       "publisher" : "Spring IO",
       "group" : "org.springframework",
@@ -6790,199 +7050,6 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "pkg:maven/org.springframework/spring-context@7.0.2?type=jar",
-      "publisher" : "Spring IO",
-      "group" : "org.springframework",
-      "name" : "spring-context",
-      "version" : "7.0.2",
-      "description" : "Spring Context",
-      "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "MD5",
-          "content" : "eb7657a182946507706eb317b9321054"
-        },
-        {
-          "alg" : "SHA-1",
-          "content" : "531fbbabf0d9ff80bc506121acfd29dcb1531bf9"
-        },
-        {
-          "alg" : "SHA-256",
-          "content" : "cff8ff2039db2c4e13a0abf03aece6fdb2e5384ac0613446d55f4227b27d06fc"
-        },
-        {
-          "alg" : "SHA-512",
-          "content" : "28ee9bac9aecc400b8c15cf7383e5f805557a1a1fac5ab4b368c48a5216620671451e19c87b471f1d0a69456ea467a4585d21b4e5ab794c9d929703109998e53"
-        },
-        {
-          "alg" : "SHA-384",
-          "content" : "c1b52f2954d92d10dc2c1654a54b4576c1fd39b0954a06eae3c222bd4064e6564c16e1c86b43da0399b3ad62cc8c5fbc"
-        },
-        {
-          "alg" : "SHA3-384",
-          "content" : "01fdbcd7b19ae4f6599b03e2eda0de69b8d2979a23059265ea3b64576a3f59b0afb2db48db4b06ff7234d091f1e2d2b3"
-        },
-        {
-          "alg" : "SHA3-256",
-          "content" : "23a121eb14f7c9ffc002f9a599059dfda6081786a4754491f3c60835948ac9b0"
-        },
-        {
-          "alg" : "SHA3-512",
-          "content" : "5d81964455489ae2e036c67fdd5a7096a12409a0f5fdaae75606f21002cd25c61f617f298973b5a0555d856a924b82e14e4c54b79a16e565e53a4930ae4247ca"
-        }
-      ],
-      "licenses" : [
-        {
-          "license" : {
-            "id" : "Apache-2.0"
-          }
-        }
-      ],
-      "purl" : "pkg:maven/org.springframework/spring-context@7.0.2?type=jar",
-      "externalReferences" : [
-        {
-          "type" : "website",
-          "url" : "https://github.com/spring-projects/spring-framework"
-        },
-        {
-          "type" : "issue-tracker",
-          "url" : "https://github.com/spring-projects/spring-framework/issues"
-        },
-        {
-          "type" : "vcs",
-          "url" : "https://github.com/spring-projects/spring-framework"
-        }
-      ]
-    },
-    {
-      "type" : "library",
-      "bom-ref" : "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.0.1?type=jar",
-      "publisher" : "VMware, Inc.",
-      "group" : "org.springframework.boot",
-      "name" : "spring-boot-autoconfigure",
-      "version" : "4.0.1",
-      "description" : "Spring Boot AutoConfigure",
-      "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "MD5",
-          "content" : "d58228904fbdd6fc68657c4cd5d40b17"
-        },
-        {
-          "alg" : "SHA-1",
-          "content" : "808c34d74bbad5802bac8ce687424da4da93bb08"
-        },
-        {
-          "alg" : "SHA-256",
-          "content" : "5598ce8521086b5b662770b7411fc90233f393257d2e4f388d189e0ed8891272"
-        },
-        {
-          "alg" : "SHA-512",
-          "content" : "095b7f4ec43a4f4b39d478bf20dc24034f2d743df1d55ef8833f92a5292dfc41ba0c4eaf6415f0df74bd618fd3adb47884e6bfdf41fd0e65dee3fa65009358ac"
-        },
-        {
-          "alg" : "SHA-384",
-          "content" : "6cb46abde4eacfdce5c0fcb60bc6ff8b38b8ea47154db75fded560df6a43a2e94781ec80227ee533148766a1877c13ac"
-        },
-        {
-          "alg" : "SHA3-384",
-          "content" : "b888020cccb6b1e66ea367f4df416f1e671a1b91a9373500c4226afe9ce8bde5ac6cc25c321d24ebe3aaa4bad492f33a"
-        },
-        {
-          "alg" : "SHA3-256",
-          "content" : "d94637513d0c223caec3b26471b2dfade18f86773cc93d6e66ad99d099a73f13"
-        },
-        {
-          "alg" : "SHA3-512",
-          "content" : "87d740506afedde085bb7452ceaa156b16182aa3f8547965b2c31820726e0ff358b3ac1fd2e41f8f1e30f8e3f7b2788d13cde219b72f6d81d2224930da01ba9f"
-        }
-      ],
-      "licenses" : [
-        {
-          "license" : {
-            "id" : "Apache-2.0"
-          }
-        }
-      ],
-      "purl" : "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.0.1?type=jar",
-      "externalReferences" : [
-        {
-          "type" : "website",
-          "url" : "https://spring.io/projects/spring-boot"
-        },
-        {
-          "type" : "issue-tracker",
-          "url" : "https://github.com/spring-projects/spring-boot/issues"
-        },
-        {
-          "type" : "vcs",
-          "url" : "https://github.com/spring-projects/spring-boot"
-        }
-      ]
-    },
-    {
-      "type" : "library",
-      "bom-ref" : "pkg:maven/net.bytebuddy/byte-buddy@1.17.8?type=jar",
-      "group" : "net.bytebuddy",
-      "name" : "byte-buddy",
-      "version" : "1.17.8",
-      "description" : "Byte Buddy is a Java library for creating Java classes at run time. This artifact is a build of Byte Buddy with all ASM dependencies repackaged into its own name space.",
-      "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "MD5",
-          "content" : "ac7292226046cb7206b349e21affecfe"
-        },
-        {
-          "alg" : "SHA-1",
-          "content" : "af5735f63d00ca47a9375fae5c7471a36331c6ed"
-        },
-        {
-          "alg" : "SHA-256",
-          "content" : "2b5ddc8c1f4234bdb7cb45338a8e10a13e0e3ca473e91d5d821d681127ea8ba1"
-        },
-        {
-          "alg" : "SHA-512",
-          "content" : "dd7f3f6aaf3dbf9df763e558706c82ad05add934d57e4872603da20fe8ba29647411b2456ec33c5cf07cf9d11e53f41aedbcb0ea4ca140c42ca632891cd826bf"
-        },
-        {
-          "alg" : "SHA-384",
-          "content" : "f9f2fd06b5212e410d6ee3ceae21e72c5c2a420554c15c4717bc2bc69f448478c1d77652bb3d6fd8886f1322c697f11a"
-        },
-        {
-          "alg" : "SHA3-384",
-          "content" : "cc840064463bbfcd644413be5f6331782bf219df0f22268daa8c684825a1199f6d2397557fe5fdaec8693d2df769e58a"
-        },
-        {
-          "alg" : "SHA3-256",
-          "content" : "7cb80c352ed2f8adfdedf3c2479aaf44870dac2881fa55aa98cbf3e96d9017a3"
-        },
-        {
-          "alg" : "SHA3-512",
-          "content" : "6d8451a646e76cc368c4e4481ae063b5de76c9e90550378616dea9ecd42eb8956678bf0e9c6443b87a411fa8789c04c2364c5482e953072231d172107f041efa"
-        }
-      ],
-      "licenses" : [
-        {
-          "license" : {
-            "id" : "Apache-2.0"
-          }
-        }
-      ],
-      "purl" : "pkg:maven/net.bytebuddy/byte-buddy@1.17.8?type=jar",
-      "externalReferences" : [
-        {
-          "type" : "website",
-          "url" : "https://bytebuddy.net/byte-buddy"
-        },
-        {
-          "type" : "issue-tracker",
-          "url" : "https://github.com/raphw/byte-buddy/issues"
-        }
-      ]
-    },
-    {
-      "type" : "library",
       "bom-ref" : "pkg:maven/org.springframework.boot/spring-boot-web-server@4.0.1?type=jar",
       "publisher" : "VMware, Inc.",
       "group" : "org.springframework.boot",
@@ -7044,73 +7111,6 @@
         {
           "type" : "vcs",
           "url" : "https://github.com/spring-projects/spring-boot"
-        }
-      ]
-    },
-    {
-      "type" : "library",
-      "bom-ref" : "pkg:maven/org.slf4j/slf4j-api@2.0.17?type=jar",
-      "publisher" : "QOS.ch",
-      "group" : "org.slf4j",
-      "name" : "slf4j-api",
-      "version" : "2.0.17",
-      "description" : "The slf4j API",
-      "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "MD5",
-          "content" : "b6480d114a23683498ac3f746f959d2f"
-        },
-        {
-          "alg" : "SHA-1",
-          "content" : "d9e58ac9c7779ba3bf8142aff6c830617a7fe60f"
-        },
-        {
-          "alg" : "SHA-256",
-          "content" : "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
-        },
-        {
-          "alg" : "SHA-512",
-          "content" : "9a3e79db6666a6096a3021bb2e1d918f30f589d8de51d6b600f8ebd92515a510ae2d8f87919cc2dfa8365d64f10194cac8dfa0fb950160eef0e9da06f6caaeb9"
-        },
-        {
-          "alg" : "SHA-384",
-          "content" : "6ea24f814a9b6ece428cfd0535e2f3b8927005745ef61006b50fdb5a90126ee5ea05650155382b3b755c5bce38ef3944"
-        },
-        {
-          "alg" : "SHA3-384",
-          "content" : "9b1015052f0ec43f9be09764e131834157599611cb52f6fe591c4ac6a8ab4817518f2a4b8871e5e738c8678e93af5557"
-        },
-        {
-          "alg" : "SHA3-256",
-          "content" : "00559b4f4066b4917ba4fe2a6f23111eaeada321112d030910d218ced9084b5e"
-        },
-        {
-          "alg" : "SHA3-512",
-          "content" : "9579c2f7e7516e177c2d493ccc9eb8150978cf19f6f09b28d116f6935239fd56dc6af2b62b3336f79b0b462445550cd1fb5377a07001a6f44aaab6a32fa2fa47"
-        }
-      ],
-      "licenses" : [
-        {
-          "license" : {
-            "id" : "MIT",
-            "url" : "https://opensource.org/license/mit/"
-          }
-        }
-      ],
-      "purl" : "pkg:maven/org.slf4j/slf4j-api@2.0.17?type=jar",
-      "externalReferences" : [
-        {
-          "type" : "website",
-          "url" : "http://www.slf4j.org"
-        },
-        {
-          "type" : "distribution-intake",
-          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
-        },
-        {
-          "type" : "vcs",
-          "url" : "https://github.com/qos-ch/slf4j/slf4j-parent/slf4j-api"
         }
       ]
     },

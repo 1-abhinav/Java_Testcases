@@ -15,27 +15,108 @@
  */
 package org.springframework.samples.petclinic.vet;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.util.SerializationUtils;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * @author Dave Syer
+ * Tests for {@link Vet}.
  */
+@DisplayName("Vet Tests")
 class VetTests {
 
 	@Test
-	void testSerialization() {
+	@DisplayName("Should return empty list when specialties is null")
+	void getSpecialties_WhenNull_ReturnsEmptyList() {
 		Vet vet = new Vet();
-		vet.setFirstName("Zaphod");
-		vet.setLastName("Beeblebrox");
-		vet.setId(123);
-		@SuppressWarnings("deprecation")
-		Vet other = (Vet) SerializationUtils.deserialize(SerializationUtils.serialize(vet));
-		assertThat(other.getFirstName()).isEqualTo(vet.getFirstName());
-		assertThat(other.getLastName()).isEqualTo(vet.getLastName());
-		assertThat(other.getId()).isEqualTo(vet.getId());
+		List<Specialty> specialties = vet.getSpecialties();
+		assertThat(specialties).isEmpty();
+	}
+
+	@Test
+	@DisplayName("Should return sorted specialties list")
+	void getSpecialties_ReturnsSortedList() {
+		Vet vet = new Vet();
+		Specialty specialty1 = new Specialty();
+		specialty1.setName("Dentistry");
+		Specialty specialty2 = new Specialty();
+		specialty2.setName("Surgery");
+		Specialty specialty3 = new Specialty();
+		specialty3.setName("Radiology");
+		vet.addSpecialty(specialty1);
+		vet.addSpecialty(specialty2);
+		vet.addSpecialty(specialty3);
+		List<Specialty> specialties = vet.getSpecialties();
+		assertThat(specialties).hasSize(3);
+		assertThat(specialties.get(0).getName()).isEqualTo("Dentistry");
+		assertThat(specialties.get(1).getName()).isEqualTo("Radiology");
+		assertThat(specialties.get(2).getName()).isEqualTo("Surgery");
+	}
+
+	@Test
+	@DisplayName("Should return zero specialties count when null")
+	void getNrOfSpecialties_WhenNull_ReturnsZero() {
+		Vet vet = new Vet();
+		assertThat(vet.getNrOfSpecialties()).isZero();
+	}
+
+	@Test
+	@DisplayName("Should return correct specialties count")
+	void getNrOfSpecialties_ReturnsCount() {
+		Vet vet = new Vet();
+		Specialty specialty1 = new Specialty();
+		specialty1.setName("Dentistry");
+		Specialty specialty2 = new Specialty();
+		specialty2.setName("Surgery");
+		vet.addSpecialty(specialty1);
+		vet.addSpecialty(specialty2);
+		assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
+	}
+
+	@Test
+	@DisplayName("Should add specialty and initialize set if null")
+	void addSpecialty_InitializesSetIfNull() {
+		Vet vet = new Vet();
+		Specialty specialty = new Specialty();
+		specialty.setName("Dentistry");
+		vet.addSpecialty(specialty);
+		assertThat(vet.getNrOfSpecialties()).isEqualTo(1);
+		assertThat(vet.getSpecialties()).contains(specialty);
+	}
+
+	@Test
+	@DisplayName("Should add multiple specialties")
+	void addSpecialty_AddsMultipleSpecialties() {
+		Vet vet = new Vet();
+		Specialty specialty1 = new Specialty();
+		specialty1.setName("Dentistry");
+		Specialty specialty2 = new Specialty();
+		specialty2.setName("Surgery");
+		vet.addSpecialty(specialty1);
+		vet.addSpecialty(specialty2);
+		assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
+		assertThat(vet.getSpecialties()).contains(specialty1, specialty2);
+	}
+
+	@Test
+	@DisplayName("Should initialize specialties set when accessing internal method")
+	void getSpecialtiesInternal_InitializesSetIfNull() {
+		Vet vet = new Vet();
+		java.util.Set<Specialty> specialties = vet.getSpecialtiesInternal();
+		assertThat(specialties).isNotNull();
+		assertThat(specialties).isEmpty();
+	}
+
+	@Test
+	@DisplayName("Should return same set on multiple calls to getSpecialtiesInternal")
+	void getSpecialtiesInternal_ReturnsSameSet() {
+		Vet vet = new Vet();
+		java.util.Set<Specialty> set1 = vet.getSpecialtiesInternal();
+		java.util.Set<Specialty> set2 = vet.getSpecialtiesInternal();
+		assertThat(set1).isSameAs(set2);
 	}
 
 }

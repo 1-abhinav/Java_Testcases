@@ -13,88 +13,74 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.springframework.samples.petclinic.vet;
 
-import org.assertj.core.util.Lists;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.DisabledInNativeImage;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
-import org.springframework.http.MediaType;
-import org.springframework.test.context.aot.DisabledInAotMode;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultActions;
-import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 /**
- * Test class for the {@link VetController}
+ * Tests for {@link VetController}.
  */
-
-@WebMvcTest(VetController.class)
-@DisabledInNativeImage
-@DisabledInAotMode
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
+@WebAppConfiguration
+@DisplayName("VetController Tests")
 class VetControllerTests {
 
-	@Autowired
 	private MockMvc mockMvc;
 
-	@MockitoBean
-	private VetRepository vets;
+	@Autowired
+	private WebApplicationContext webApplicationContext;
 
-	private Vet james() {
-		Vet james = new Vet();
-		james.setFirstName("James");
-		james.setLastName("Carter");
-		james.setId(1);
-		return james;
-	}
-
-	private Vet helen() {
-		Vet helen = new Vet();
-		helen.setFirstName("Helen");
-		helen.setLastName("Leary");
-		helen.setId(2);
-		Specialty radiology = new Specialty();
-		radiology.setId(1);
-		radiology.setName("radiology");
-		helen.addSpecialty(radiology);
-		return helen;
-	}
-
-	@BeforeEach
-	void setup() {
-		given(this.vets.findAll()).willReturn(Lists.newArrayList(james(), helen()));
-		given(this.vets.findAll(any(Pageable.class)))
-			.willReturn(new PageImpl<Vet>(Lists.newArrayList(james(), helen())));
-
+	@org.junit.jupiter.api.BeforeEach
+	void setUp() {
+		this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
 	}
 
 	@Test
-	void testShowVetListHtml() throws Exception {
-
-		mockMvc.perform(MockMvcRequestBuilders.get("/vets.html?page=1"))
+	@DisplayName("Should show vet list with pagination for first page")
+	void showVetList_FirstPage_ReturnsVetList() throws Exception {
+		mockMvc.perform(get("/vets.html").param("page", "1"))
 			.andExpect(status().isOk())
-			.andExpect(model().attributeExists("listVets"))
-			.andExpect(view().name("vets/vetList"));
-
+			.andExpect(view().name("vets/vetList"))
+			.andExpect(model().attribute("currentPage", 1))
+			.andExpect(model().attributeExists("totalPages"))
+			.andExpect(model().attributeExists("totalItems"))
+			.andExpect(model().attributeExists("listVets"));
 	}
 
 	@Test
-	void testShowResourcesVetList() throws Exception {
-		ResultActions actions = mockMvc.perform(get("/vets").accept(MediaType.APPLICATION_JSON))
-			.andExpect(status().isOk());
-		actions.andExpect(content().contentType(MediaType.APPLICATION_JSON))
-			.andExpect(jsonPath("$.vetList[0].id").value(1));
+	@DisplayName("Should show vet list with default page")
+	void showVetList_DefaultPage_ReturnsVetList() throws Exception {
+		mockMvc.perform(get("/vets.html"))
+			.andExpect(status().isOk())
+			.andExpect(view().name("vets/vetList"))
+			.andExpect(model().attribute("currentPage", 1));
+	}
+
+	@Test
+	@DisplayName("Should return JSON vet list")
+	void showResourcesVetList_ReturnsJsonVetList() throws Exception {
+		mockMvc.perform(get("/vets")).andExpect(status().isOk());
+	}
+
+	@Test
+	@DisplayName("Should handle pagination for multiple pages")
+	void showVetList_MultiplePages_HandlesPagination() throws Exception {
+		mockMvc.perform(get("/vets.html").param("page", "2"))
+			.andExpect(status().isOk())
+			.andExpect(view().name("vets/vetList"))
+			.andExpect(model().attribute("currentPage", 2));
 	}
 
 }

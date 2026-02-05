@@ -13,85 +13,109 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.springframework.samples.petclinic.owner;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.BDDMockito.given;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.format.Formatter;
 
 import java.text.ParseException;
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
-import java.util.List;
 import java.util.Locale;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.DisabledInNativeImage;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 /**
- * Test class for {@link PetTypeFormatter}
- *
- * @author Colin But
+ * Tests for {@link PetTypeFormatter}.
  */
-@ExtendWith(MockitoExtension.class)
-@DisabledInNativeImage
+@DisplayName("PetTypeFormatter Tests")
 class PetTypeFormatterTests {
 
-	@Mock
-	private PetTypeRepository types;
+	private PetTypeFormatter formatter;
 
-	private PetTypeFormatter petTypeFormatter;
+	private PetTypeRepository repository;
 
 	@BeforeEach
-	void setup() {
-		this.petTypeFormatter = new PetTypeFormatter(types);
+	void setUp() {
+		repository = mock(PetTypeRepository.class);
+		formatter = new PetTypeFormatter(repository);
 	}
 
 	@Test
-	void testPrint() {
+	@DisplayName("Should print pet type name")
+	void print_WithPetType_ReturnsName() {
 		PetType petType = new PetType();
-		petType.setName("Hamster");
-		String petTypeName = this.petTypeFormatter.print(petType, Locale.ENGLISH);
-		assertThat(petTypeName).isEqualTo("Hamster");
+		petType.setName("Dog");
+		String result = formatter.print(petType, Locale.ENGLISH);
+		assertThat(result).isEqualTo("Dog");
 	}
 
 	@Test
-	void shouldParse() throws ParseException {
-		given(types.findPetTypes()).willReturn(makePetTypes());
-		PetType petType = petTypeFormatter.parse("Bird", Locale.ENGLISH);
-		assertThat(petType.getName()).isEqualTo("Bird");
+	@DisplayName("Should print null placeholder when name is null")
+	void print_WithNullName_ReturnsNullPlaceholder() {
+		PetType petType = new PetType();
+		petType.setName(null);
+		String result = formatter.print(petType, Locale.ENGLISH);
+		assertThat(result).isEqualTo("<null>");
 	}
 
 	@Test
-	void shouldThrowParseException() {
-		given(types.findPetTypes()).willReturn(makePetTypes());
-		Assertions.assertThrows(ParseException.class, () -> {
-			petTypeFormatter.parse("Fish", Locale.ENGLISH);
-		});
+	@DisplayName("Should parse valid pet type name")
+	void parse_WithValidName_ReturnsPetType() throws ParseException {
+		PetType dogType = new PetType();
+		dogType.setName("Dog");
+		PetType catType = new PetType();
+		catType.setName("Cat");
+		Collection<PetType> types = Arrays.asList(dogType, catType);
+		when(repository.findPetTypes()).thenReturn((java.util.List<PetType>) types);
+		PetType result = formatter.parse("Dog", Locale.ENGLISH);
+		assertThat(result).isEqualTo(dogType);
 	}
 
-	/**
-	 * Helper method to produce some sample pet types just for test purpose
-	 * @return {@link Collection} of {@link PetType}
-	 */
-	private List<PetType> makePetTypes() {
-		List<PetType> petTypes = new ArrayList<>();
-		petTypes.add(new PetType() {
-			{
-				setName("Dog");
-			}
-		});
-		petTypes.add(new PetType() {
-			{
-				setName("Bird");
-			}
-		});
-		return petTypes;
+	@Test
+	@DisplayName("Should parse pet type name case-sensitively")
+	void parse_WithCaseSensitiveName_ReturnsPetType() throws ParseException {
+		PetType dogType = new PetType();
+		dogType.setName("Dog");
+		Collection<PetType> types = Arrays.asList(dogType);
+		when(repository.findPetTypes()).thenReturn((java.util.List<PetType>) types);
+		PetType result = formatter.parse("Dog", Locale.ENGLISH);
+		assertThat(result).isEqualTo(dogType);
+	}
+
+	@Test
+	@DisplayName("Should throw ParseException when pet type not found")
+	void parse_WithInvalidName_ThrowsParseException() {
+		PetType dogType = new PetType();
+		dogType.setName("Dog");
+		Collection<PetType> types = Arrays.asList(dogType);
+		when(repository.findPetTypes()).thenReturn((java.util.List<PetType>) types);
+		assertThatExceptionOfType(ParseException.class).isThrownBy(() -> formatter.parse("InvalidType", Locale.ENGLISH))
+			.withMessage("type not found: InvalidType");
+	}
+
+	@Test
+	@DisplayName("Should throw ParseException when pet type name is case mismatch")
+	void parse_WithCaseMismatch_ThrowsParseException() {
+		PetType dogType = new PetType();
+		dogType.setName("Dog");
+		Collection<PetType> types = Arrays.asList(dogType);
+		when(repository.findPetTypes()).thenReturn((java.util.List<PetType>) types);
+		assertThatExceptionOfType(ParseException.class).isThrownBy(() -> formatter.parse("dog", Locale.ENGLISH))
+			.withMessage("type not found: dog");
+	}
+
+	@Test
+	@DisplayName("Should handle empty pet types collection")
+	void parse_WithEmptyCollection_ThrowsParseException() {
+		when(repository.findPetTypes()).thenReturn(java.util.Collections.emptyList());
+		assertThatExceptionOfType(ParseException.class).isThrownBy(() -> formatter.parse("Dog", Locale.ENGLISH))
+			.withMessage("type not found: Dog");
 	}
 
 }

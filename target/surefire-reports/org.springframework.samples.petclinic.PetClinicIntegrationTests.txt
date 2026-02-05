@@ -1,4 +1,20 @@
 -------------------------------------------------------------------------------
 Test set: org.springframework.samples.petclinic.PetClinicIntegrationTests
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.341 s -- in org.springframework.samples.petclinic.PetClinicIntegrationTests
+Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.164 s <<< FAILURE! -- in org.springframework.samples.petclinic.PetClinicIntegrationTests
+org.springframework.samples.petclinic.PetClinicIntegrationTests.createOwnerAddPetAddVisitViewOwner_CompleteWorkflow -- Time elapsed: 0.083 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expected size: 1 but was: 2 in:
+[Fluffy, Fluffy]
+	at org.springframework.samples.petclinic.PetClinicIntegrationTests.createOwnerAddPetAddVisitViewOwner_CompleteWorkflow(PetClinicIntegrationTests.java:103)
+
+org.springframework.samples.petclinic.PetClinicIntegrationTests.searchOwnersAndEditOwner_CompleteWorkflow -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expected size: 2 but was: 3 in:
+[[Owner@39f2b4a8 id = 27, new = false, lastName = 'Doe', firstName = 'John', address = '123 Main St', city = 'Springfield', telephone = '1234567890'],
+    [Owner@2bcad0ce id = 28, new = false, lastName = 'Doe', firstName = 'John', address = '123 Main St', city = 'Springfield', telephone = '1234567890'],
+    [Owner@7e5b99be id = 29, new = false, lastName = 'Doe', firstName = 'Jane', address = '456 Oak Ave', city = 'Madison', telephone = '9876543210']]
+	at org.springframework.samples.petclinic.PetClinicIntegrationTests.searchOwnersAndEditOwner_CompleteWorkflow(PetClinicIntegrationTests.java:131)
+

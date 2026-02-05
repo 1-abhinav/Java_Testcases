@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2024 the original author or authors.
+ * Copyright 2012-2025 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,105 +13,162 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.springframework.samples.petclinic.owner;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.DisabledInNativeImage;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.samples.petclinic.model.Person;
+import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.Errors;
-import org.springframework.validation.MapBindingResult;
 
 import java.time.LocalDate;
-import java.util.HashMap;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Test class for {@link PetValidator}
- *
- * @author Wick Dynex
+ * Tests for {@link PetValidator}.
  */
-@ExtendWith(MockitoExtension.class)
-@DisabledInNativeImage
-public class PetValidatorTests {
+@DisplayName("PetValidator Tests")
+class PetValidatorTests {
 
-	private PetValidator petValidator;
-
-	private Pet pet;
-
-	private PetType petType;
-
-	private Errors errors;
-
-	private static final String petName = "Buddy";
-
-	private static final String petTypeName = "Dog";
-
-	private static final LocalDate petBirthDate = LocalDate.of(1990, 1, 1);
+	private PetValidator validator;
 
 	@BeforeEach
 	void setUp() {
-		petValidator = new PetValidator();
-		pet = new Pet();
-		petType = new PetType();
-		errors = new MapBindingResult(new HashMap<>(), "pet");
+		validator = new PetValidator();
 	}
 
 	@Test
-	void testValidate() {
-		petType.setName(petTypeName);
-		pet.setName(petName);
-		pet.setType(petType);
-		pet.setBirthDate(petBirthDate);
-
-		petValidator.validate(pet, errors);
-
-		assertFalse(errors.hasErrors());
+	@DisplayName("Should support Pet class")
+	void supports_WithPetClass_ReturnsTrue() {
+		assertThat(validator.supports(Pet.class)).isTrue();
 	}
 
-	@Nested
-	class ValidateHasErrors {
+	@Test
+	@DisplayName("Should not support non-Pet class")
+	void supports_WithNonPetClass_ReturnsFalse() {
+		assertThat(validator.supports(Person.class)).isFalse();
+		assertThat(validator.supports(String.class)).isFalse();
+		assertThat(validator.supports(Object.class)).isFalse();
+	}
 
-		@Test
-		void testValidateWithInvalidPetName() {
-			petType.setName(petTypeName);
-			pet.setName("");
-			pet.setType(petType);
-			pet.setBirthDate(petBirthDate);
+	@Test
+	@DisplayName("Should not have errors for valid pet")
+	void validate_WithValidPet_HasNoErrors() {
+		Pet pet = new Pet();
+		pet.setName("Fluffy");
+		PetType type = new PetType();
+		type.setName("Cat");
+		pet.setType(type);
+		pet.setBirthDate(LocalDate.of(2020, 1, 1));
+		Errors errors = new BeanPropertyBindingResult(pet, "pet");
+		validator.validate(pet, errors);
+		assertThat(errors.hasErrors()).isFalse();
+	}
 
-			petValidator.validate(pet, errors);
+	@Test
+	@DisplayName("Should have error when name is missing")
+	void validate_WithMissingName_HasError() {
+		Pet pet = new Pet();
+		pet.setName(null);
+		PetType type = new PetType();
+		type.setName("Cat");
+		pet.setType(type);
+		pet.setBirthDate(LocalDate.of(2020, 1, 1));
+		Errors errors = new BeanPropertyBindingResult(pet, "pet");
+		validator.validate(pet, errors);
+		assertThat(errors.hasErrors()).isTrue();
+		assertThat(errors.getFieldError("name")).isNotNull();
+		assertThat(errors.getFieldError("name").getCode()).isEqualTo("required");
+	}
 
-			assertTrue(errors.hasFieldErrors("name"));
-		}
+	@Test
+	@DisplayName("Should have error when name is empty")
+	void validate_WithEmptyName_HasError() {
+		Pet pet = new Pet();
+		pet.setName("");
+		PetType type = new PetType();
+		type.setName("Cat");
+		pet.setType(type);
+		pet.setBirthDate(LocalDate.of(2020, 1, 1));
+		Errors errors = new BeanPropertyBindingResult(pet, "pet");
+		validator.validate(pet, errors);
+		assertThat(errors.hasErrors()).isTrue();
+		assertThat(errors.getFieldError("name")).isNotNull();
+	}
 
-		@Test
-		void testValidateWithInvalidPetType() {
-			pet.setName(petName);
-			pet.setType(null);
-			pet.setBirthDate(petBirthDate);
+	@Test
+	@DisplayName("Should have error when name is blank")
+	void validate_WithBlankName_HasError() {
+		Pet pet = new Pet();
+		pet.setName("   ");
+		PetType type = new PetType();
+		type.setName("Cat");
+		pet.setType(type);
+		pet.setBirthDate(LocalDate.of(2020, 1, 1));
+		Errors errors = new BeanPropertyBindingResult(pet, "pet");
+		validator.validate(pet, errors);
+		assertThat(errors.hasErrors()).isTrue();
+		assertThat(errors.getFieldError("name")).isNotNull();
+	}
 
-			petValidator.validate(pet, errors);
+	@Test
+	@DisplayName("Should have error when type is missing for new pet")
+	void validate_WithMissingTypeForNewPet_HasError() {
+		Pet pet = new Pet();
+		pet.setName("Fluffy");
+		pet.setType(null);
+		pet.setBirthDate(LocalDate.of(2020, 1, 1));
+		Errors errors = new BeanPropertyBindingResult(pet, "pet");
+		validator.validate(pet, errors);
+		assertThat(errors.hasErrors()).isTrue();
+		assertThat(errors.getFieldError("type")).isNotNull();
+		assertThat(errors.getFieldError("type").getCode()).isEqualTo("required");
+	}
 
-			assertTrue(errors.hasFieldErrors("type"));
-		}
+	@Test
+	@DisplayName("Should not have error when type is missing for existing pet")
+	void validate_WithMissingTypeForExistingPet_HasNoError() {
+		Pet pet = new Pet();
+		pet.setId(1);
+		pet.setName("Fluffy");
+		pet.setType(null);
+		pet.setBirthDate(LocalDate.of(2020, 1, 1));
+		Errors errors = new BeanPropertyBindingResult(pet, "pet");
+		validator.validate(pet, errors);
+		assertThat(errors.hasFieldErrors("type")).isFalse();
+	}
 
-		@Test
-		void testValidateWithInvalidBirthDate() {
-			petType.setName(petTypeName);
-			pet.setName(petName);
-			pet.setType(petType);
-			pet.setBirthDate(null);
+	@Test
+	@DisplayName("Should have error when birth date is missing")
+	void validate_WithMissingBirthDate_HasError() {
+		Pet pet = new Pet();
+		pet.setName("Fluffy");
+		PetType type = new PetType();
+		type.setName("Cat");
+		pet.setType(type);
+		pet.setBirthDate(null);
+		Errors errors = new BeanPropertyBindingResult(pet, "pet");
+		validator.validate(pet, errors);
+		assertThat(errors.hasErrors()).isTrue();
+		assertThat(errors.getFieldError("birthDate")).isNotNull();
+		assertThat(errors.getFieldError("birthDate").getCode()).isEqualTo("required");
+	}
 
-			petValidator.validate(pet, errors);
-
-			assertTrue(errors.hasFieldErrors("birthDate"));
-		}
-
+	@Test
+	@DisplayName("Should have multiple errors when multiple fields are invalid")
+	void validate_WithMultipleInvalidFields_HasMultipleErrors() {
+		Pet pet = new Pet();
+		pet.setName(null);
+		pet.setType(null);
+		pet.setBirthDate(null);
+		Errors errors = new BeanPropertyBindingResult(pet, "pet");
+		validator.validate(pet, errors);
+		assertThat(errors.hasErrors()).isTrue();
+		assertThat(errors.getFieldError("name")).isNotNull();
+		assertThat(errors.getFieldError("type")).isNotNull();
+		assertThat(errors.getFieldError("birthDate")).isNotNull();
 	}
 
 }
